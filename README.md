@@ -41,7 +41,6 @@ This project implements a zero-dependency (stdlib-only) measurement core designe
 | `client.py` | Hybrid TCP/UDP client implementing the UDP flood with `WSAENOBUFS` backpressure, serial OWD probing (200 ms timeout), console summary, and CSV export. |
 | `run_experiments.py` | Automated experiment runner for 9-size UDP payload sweeps across multiple repetitions, exporting `raw_runs.csv` and `aggregated.csv`. |
 | `plot_results.py` | Generates 300 DPI experimental plots (`fig1`–`fig4`) and Markdown summary tables (`tables_summary.md`) via `matplotlib` and `numpy`. |
-| `make_theory_diagrams.py` | Generates 300 DPI protocol sequence, frame/MTU layout, and OWD timing diagrams. |
 | `results/` | Raw per-run CSVs, aggregated statistics, and 300 DPI plots for `localhost` and `wifi` scenarios. |
 | `README.md` / `README-el.md` | Project documentation and execution instructions in English and Greek. |
 
