@@ -21,7 +21,7 @@ A custom Python 3 Client–Server active measurement tool using a hybrid **TCP c
 This project implements a zero-dependency (stdlib-only) measurement core designed to characterize network performance accurately without interference from TCP congestion control or runtime noise. A dedicated **TCP control channel** (`TCP_NODELAY`, newline-delimited JSON) coordinates session parameters, phase transitions, and reliable summary exchange, while a **UDP data plane** on the same port handles the high-rate measurement flood and OWD probe/ACK packets.
 
 ## 📐 Theoretical Background & Design
-- **Wire Throughput vs. UDP Goodput:** Accounts for lower-layer framing overhead ($H = +42\text{ B}$ for Ethernet II 14 B + IPv4 20 B + UDP 8 B; $+62\text{ B}$ for IPv6) over the actual server-side reception window $\Delta T = t_{\text{last\_rx}} - t_{\text{first\_rx}}$:
+- **Wire Throughput vs. UDP Goodput:** Accounts for lower-layer framing overhead ($H = +42\text{ B}$ for Ethernet II 14 B + IPv4 20 B + UDP 8 B; $+62\text{ B}$ for IPv6) over the actual server-side reception window $\Delta T = t_{\text{rx,last}} - t_{\text{rx,first}}$:
   $$R_{\text{wire}} = \frac{8 \cdot \sum_{i=1}^{N} (L_i + H)}{\Delta T \cdot 10^6}\ \text{(Mbits/s)}, \qquad R_{\text{goodput}} = \frac{8 \cdot \sum_{i=1}^{N} L_i}{\Delta T \cdot 10^6}\ \text{(Mbits/s)}$$
 - **Dual Jitter Estimation ($O(1)$ memory):** Computes both Mean Absolute Difference of Inter-Arrival Times ($J_{\text{MAD}}$) and the smoothed **RFC 3550** transit-time jitter estimator, which cancels out static clock offsets between hosts:
   $$J_k = J_{k-1} + \frac{|D(k-1, k)| - J_{k-1}}{16}, \qquad D(k-1,k) = (r_k - r_{k-1}) - (s_k - s_{k-1})$$
